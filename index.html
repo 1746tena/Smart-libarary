@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0b0b0b;
+  --dark:#1c1c1c;
+  --pink:#e91e63;
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:var(--black);color:var(--white);overflow-x:hidden}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 60px;
+  background:rgba(28,28,28,.9);
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  backdrop-filter: blur(10px);
+}
+nav a{color:white;text-decoration:none;margin-left:25px;transition:.3s}
+nav a:hover{color:var(--pink)}
+.logo{color:var(--pink);font-size:22px;font-weight:700}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 80px;
+}
+.hero-text{
+  max-width:500px;
+  animation: slideLeft 1.2s ease;
+}
+.hero-text h1{font-size:55px;line-height:1.2}
+.hero-text span{color:var(--pink)}
+.hero-text p{margin:20px 0;color:#ccc}
+.hero-text button{
+  background:var(--pink);
+  border:none;
+  padding:15px 35px;
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:16px;
+  transition:.3s;
+}
+.hero-text button:hover{transform:scale(1.1)}
+
+.hero-img{
+  animation: float 4s ease-in-out infinite;
+}
+.hero-img img{
+  width:420px;
+  border-radius:30px;
+  box-shadow:0 0 60px rgba(233,30,99,.4);
+}
+
+/* BOOKS */
+.books{
+  padding:100px 80px;
+}
+.books h2{text-align:center;font-size:40px;margin-bottom:50px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.card{
+  background:var(--dark);
+  border-radius:25px;
+  overflow:hidden;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 0 30px rgba(233,30,99,.3);
+}
+.card img{width:100%;height:300px;object-fit:cover}
+.card div{padding:20px}
+
+/* ANIMATION */
+@keyframes slideLeft{
+  from{transform:translateX(-80px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">📚 Smart Library</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="arabic.html">Arabic</a>
+    <a href="english.html">English</a>
+    <a href="catagory.html">Categories</a>
+    <a href="login.html">Login</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Read <span>Without Limits</span></h1>
+    <p>Discover thousands of Arabic & English books in one luxury digital library.</p>
+    <button onclick="scrollToBooks()">Explore Books</button>
+  </div>
+
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93">
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section class="books" id="books">
+  <h2>Featured Books</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c">
+      <div>
+        <h3>أرض زيكولا</h3>
+        <p>عمرو عبد الحميد</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f">
+      <div>
+        <h3>Atomic Habits</h3>
+        <p>James Clear</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e">
+      <div>
+        <h3>Clean Code</h3>
+        <p>Robert C. Martin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function scrollToBooks(){
+  document.getElementById("books").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
